@@ -21,9 +21,8 @@ public class SecurityConfig {
         http
             .csrf(csrf -> csrf.disable())
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/api/admin/register", "/error").permitAll()
-                .requestMatchers("/api/rd/**").hasRole("ADMIN")
-                .requestMatchers("/error").permitAll()
+            		.requestMatchers("/error").permitAll()
+            		.requestMatchers("/api/rd/**").hasRole("ADMIN")
                 .anyRequest().authenticated()
             )
             .httpBasic(Customizer.withDefaults());
