@@ -47,12 +47,12 @@ public class RDService {
     @Transactional
     public void registerRD(RDRegistrationDTO dto) {
     	
+    	if (dto.getRdAccount() == null) {
+    	    throw new IllegalArgumentException("RD account details are required");
+    	}
     	if (rdRepository.existsByAccountNo(dto.getRdAccount().getAccountNo())) {
     	    throw new IllegalArgumentException("Account number already exists");
     	}
-    	if (dto.getRdAccount() == null) {
-            throw new IllegalArgumentException("RD account details are required");
-        }
         // Step 1: Customer Mapping
 
         Customer customer = new Customer();
@@ -87,7 +87,8 @@ public class RDService {
         nominee.setNomineeAddress(dto.getNominee().getNomineeAddress());
 
         nominee.setRdAccount(rdAccount);
-
+        nominee.setNomineeAadhaar(dto.getNominee().getNomineeAadhaar());
+        nominee.setNomineePan(dto.getNominee().getNomineePan());
         nomineeRepository.save(nominee);
         
         for (int i = 0; i < 12; i++) {

@@ -5,8 +5,7 @@ import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import com.example.CrudOperations.entity.Student;
+import jakarta.validation.Valid;
 import com.example.recurring_deposit.dto.PassbookDTO;
 import com.example.recurring_deposit.dto.RDRegistrationDTO;
 import com.example.recurring_deposit.entity.Installment;
@@ -23,8 +22,7 @@ public class RDController {
     }
 
     @PostMapping("/register")
-    public ResponseEntity<String> registerRD(@RequestBody RDRegistrationDTO dto) {
-
+    public ResponseEntity<String> registerRD(@Valid @RequestBody RDRegistrationDTO dto) {
         rdService.registerRD(dto);
 
         return ResponseEntity
@@ -56,7 +54,7 @@ public class RDController {
 	}
     @PutMapping("/update")
     public ResponseEntity<String> updateRD(@RequestParam Long id,
-                                           @RequestBody RDRegistrationDTO dto) {
+    		@Valid @RequestBody RDRegistrationDTO dto) {
         if (!rdService.updateRD(id, dto)) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body("RD not found");
         }
